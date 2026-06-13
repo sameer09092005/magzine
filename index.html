@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muskan Magazine</title>
+  <style>
+    :root{
+      --bg:#0f0d09;
+      --ink:#1c1510;
+      --cream:#faf6ef;
+      --gold:#c9a96e;
+      --gold2:rgba(201,169,110,.35);
+      --muted:rgba(28,21,16,.65);
+      --line:rgba(201,169,110,.22);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0;}
+    html,body{height:100%;}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(201,169,110,.15), transparent 60%),
+                  radial-gradient(900px 550px at 90% 10%, rgba(201,169,110,.10), transparent 55%),
+                  var(--bg);
+      color: var(--cream);
+      overflow-x:hidden;
+    }
+
+    /* Page shell */
+    .wrap{
+      width:min(1040px, 92vw);
+      margin: 36px auto 90px;
+    }
+
+    /* Top header */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 0 22px;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .brand small{
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color: rgba(201,169,110,.85);
+    }
+    .brand strong{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+
+    .pill{
+      border: 1px solid rgba(201,169,110,.25);
+      color: rgba(250,246,239,.9);
+      background: rgba(250,246,239,.04);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+
+    .pill .dot{width:8px; height:8px; border-radius:999px; background: var(--gold); box-shadow:0 0 0 4px rgba(201,169,110,.18);}
+
+    .btn{
+      appearance:none; border:1px solid rgba(201,169,110,.35);
+      background: linear-gradient(180deg, rgba(201,169,110,.15), rgba(201,169,110,.06));
+      color: var(--cream);
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight:600;
+      font-size: 14px;
+      letter-spacing:.02em;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(201,169,110,.55);}
+    .btn:active{transform: translateY(0px);}
+
+    /* Cover */
+    .cover{
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(201,169,110,.35);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(250,246,239,.06), rgba(250,246,239,.02));
+      min-height: 520px;
+    }
+    .coverGrid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 520px;
+    }
+    .coverLeft{
+      padding: 34px 28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:22px;
+    }
+
+    .kicker{
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .30em;
+      color: rgba(201,169,110,.9);
+    }
+
+    .title{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: clamp(40px, 6.2vw, 64px);
+      font-weight: 800;
+      line-height: .92;
+    }
+    .title span{color: var(--gold); font-weight: 900;}
+
+    .subtitle{
+      max-width: 380px;
+      color: rgba(250,246,239,.76);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .toc{
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(201,169,110,.22);
+      background: rgba(0,0,0,.18);
+    }
+    .toc h3{
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      color: rgba(201,169,110,.9);
+      margin-bottom: 12px;
+    }
+
+    .toc ul{list-style:none; display:grid; gap:10px;}
+    .toc a{
+      color: rgba(250,246,239,.92);
+      text-decoration:none;
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid transparent;
+      background: rgba(250,246,239,.03);
+      transition: border-color .12s ease, background .12s ease;
+    }
+    .toc a:hover{border-color: rgba(201,169,110,.40); background: rgba(250,246,239,.05);}
+    .toc .n{font-size: 12px; letter-spacing:.18em; color: rgba(201,169,110,.75);}
+    .toc .t{font-size: 14px; font-weight: 650;}
+
+    .coverRight{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+    }
+
+    .coverPhoto{
+      width: 100%;
+      height: 100%;
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(700px 480px at 30% 10%, rgba(201,169,110,.28), transparent 55%),
+        linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.35));
+    }
+
+    .coverPhoto img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .coverVeil{
+      position:absolute; inset:0;
+      background: linear-gradient(105deg, rgba(15,13,9,.65) 0%, rgba(15,13,9,.10) 60%, rgba(15,13,9,.70) 100%);
+    }
+
+    .coverStamp{
+      position:relative;
+      width: min(340px, 86%);
+      aspect-ratio: 1/1;
+      border-radius: 999px;
+      border: 1px solid rgba(201,169,110,.35);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(201,169,110,.25), rgba(201,169,110,.05) 45%, rgba(250,246,239,.02) 72%),
+        rgba(0,0,0,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 20px;
+      box-shadow: 0 0 0 12px rgba(201,169,110,.05);
+    }
+
+    .coverStamp strong{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height:1.1;
+      color: rgba(250,246,239,.92);
+    }
+    .coverStamp p{
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(250,246,239,.68);
+      line-height:1.6;
+    }
+
+    /* Chapters */
+    .chapter{
+      margin-top: 22px;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(201,169,110,.22);
+      background: rgba(250,246,239,.02);
+      box-shadow: 0 16px 40px rgba(0,0,0,.28);
+    }
+
+    .chapterHead{
+      padding: 18px 18px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .chapterMeta{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,169,110,.14);
+      width: 100%;
+    }
+
+    .chapterMeta .label{
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .26em;
+      color: rgba(201,169,110,.9);
+    }
+
+    .chapterMeta .h{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      line-height:1.15;
+      color: rgba(250,246,239,.95);
+      margin-top: 6px;
+    }
+
+    .chapterBody{
+      display:grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .card{
+      border-radius: 18px;
+      border: 1px solid rgba(201,169,110,.18);
+      background: linear-gradient(180deg, rgba(250,246,239,.06), rgba(250,246,239,.02));
+      padding: 18px;
+    }
+
+    .eyebrow{
+      font-size: 12px;
+      text-transform:uppercase;
+      letter-spacing:.26em;
+      color: rgba(201,169,110,.95);
+      margin-bottom: 10px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .eyebrow::after{
+      content:"";
+      height:1px;
+      background: rgba(201,169,110,.45);
+      flex:1;
+    }
+
+    .lede{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.4vw, 22px);
+      line-height:1.6;
+      color: rgba(250,246,239,.86);
+    }
+
+    .text{
+      margin-top: 12px;
+      color: rgba(250,246,239,.78);
+      line-height: 1.95;
+      font-size: 15px;
+    }
+
+    .quote{
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-left: 3px solid rgba(201,169,110,.65);
+      background: rgba(201,169,110,.06);
+      border-radius: 14px;
+    }
+    .quote p{
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.7;
+      color: rgba(250,246,239,.90);
+    }
+    .quote span{
+      display:block;
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,.85);
+    }
+
+    .photoBlock{
+      padding: 0;
+      overflow:hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(201,169,110,.18);
+      background: rgba(0,0,0,.18);
+      display:flex;
+      flex-direction:column;
+      min-height: 360px;
+    }
+
+    .photoFrame{
+      position:relative;
+      flex:1;
+      min-height: 280px;
+    }
+    .photoFrame img{
+      width:100%; height:100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.01);
+    }
+
+    .photoFrame .overlay{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(15,13,9,.10), rgba(15,13,9,.65)),
+        radial-gradient(700px 340px at 20% 10%, rgba(201,169,110,.25), transparent 55%);
+    }
+
+    .photoCap{
+      padding: 12px 14px;
+      border-top: 1px solid rgba(201,169,110,.18);
+      background: rgba(0,0,0,.20);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      color: rgba(201,169,110,.88);
+      text-align:center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Footer controls */
+    .chapterFoot{
+      padding: 0 18px 18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .mini{
+      color: rgba(250,246,239,.70);
+      font-size: 13px;
+      line-height:1.6;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,169,110,.14);
+      background: rgba(0,0,0,.16);
+    }
+
+    .backToc{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,169,110,.30);
+      background: rgba(201,169,110,.08);
+      color: rgba(250,246,239,.95);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .backToc svg{width:18px; height:18px; fill: rgba(201,169,110,.95)}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .coverGrid{grid-template-columns: 1fr;}
+      .coverRight{min-height: 340px;}
+      .chapterBody{grid-template-columns: 1fr;}
+      .toc a{justify-content:flex-start;}
+      .toc .t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 68vw;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar" aria-label="Magazine header">
+      <div class="brand">
+        <small>something special</small>
+        <strong>Pages of Soft Fire</strong>
+      </div>
+      <div class="controls">
+        <div class="pill" title="Scroll to read"> <span class="dot"></span> <span>15 Chapters</span></div>
+        <a class="btn" href="#toc">Jump to TOC</a>
+      </div>
+    </header>
+
+    <section class="cover" aria-label="Magazine cover">
+      <div class="coverGrid">
+        <div class="coverLeft">
+          <div>
+            <div class="kicker">An Exclusive Section</div>
+            <h1 class="title">Pages<br><span>From My</span><br>Heart</h1>
+            <p class="subtitle">.</p>
+          </div>
+
+          <div class="toc" id="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+              <li><a href="#ch1"><span class="n">01</span><span class="t">When I Loved Her From Afar</span></a></li>
+              <li><a href="#ch2"><span class="n">02</span><span class="t">The Years Of Waiting</span></a></li>
+              <li><a href="#ch3"><span class="n">03</span><span class="t">The Day She Said Yes</span></a></li>
+              <li><a href="#ch4"><span class="n">04</span><span class="t">Her Smile</span></a></li>
+              <li><a href="#ch5"><span class="n">05</span><span class="t">Her Eyes</span></a></li>
+              <li><a href="#ch6"><span class="n">06</span><span class="t">Holding Her Hand</span></a></li>
+              <li><a href="#ch7"><span class="n">07</span><span class="t">Resting On Her Lap</span></a></li>
+              <li><a href="#ch8"><span class="n">08</span><span class="t">The Future I Dream About</span></a></li>
+              <li><a href="#ch9"><span class="n">09</span><span class="t">Theodore</span></a></li>
+              <li><a href="#ch10"><span class="n">10</span><span class="t">Forever September</span></a></li>
+              <li><a href="#ch11"><span class="n">11</span><span class="t">The Letters That Never Sent</span></a></li>
+              <li><a href="#ch12"><span class="n">12</span><span class="t">Two Hearts, One Rhythm</span></a></li>
+              <li><a href="#ch13"><span class="n">13</span><span class="t">Under the Same Sky</span></a></li>
+              <li><a href="#ch14"><span class="n">14</span><span class="t">The Goodbye That Became a Hello</span></a></li>
+              <li><a href="#ch15"><span class="n">15</span><span class="t">Why I Love You · What Makes Me Happy</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coverRight">
+          <div class="coverPhoto" aria-hidden="true">
+            <img
+              alt=""
+              src="img0.png" />
+            <div class="coverVeil"></div>
+          </div>
+
+          <div class="coverStamp" aria-label="Issue stamp">
+            <div>
+              <strong>Muskan<br/>Issue · with love</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters (sample content placeholders; replace texts/photos anytime) -->
+
+    <section class="chapter" id="ch1">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter I</div>
+          <div class="h">When I Loved Her From Afar</div>
+        </div>
+        <a class="backToc" href="#toc" aria-label="Back to TOC">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          TOC
+        </a>
+      </div>
+
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Loving at a Distance</div>
+          <div class="lede">Before she became my love, she was my silent prayer—<br/>
+            For years, I admired her from a distance, finding happiness in every glimpse, every smile,
+             and every moment she never knew I noticed. She was the reason ordinary days felt special 
+             and the reason my heart learned the meaning of patience.</div>
+          <p class="text">And though she didn't know it then, she was already the most beautiful chapter of my story.</p>
+          <div class="quote">
+            <p>“Some hearts fall in love through conversations; mine fell in love through silent glances." ❤️</p>
+            <span>— Muskan</span>
+          </div>
+        </article>
+
+        <aside class="photoBlock" aria-label="Chapter photo">
+          <div class="photoFrame">
+            <img
+              alt=""
+              src="img1.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">A soft horizon—where words gather before they’re brave.</div>
+        </aside>
+      </div>
+
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+    </section>
+
+ 
+    <section class="chapter" id="ch2">
+      <div class="chapterHead">
+        <div class="chapterMeta"><div class="label">Chapter II</div><div class="h">The Years Of Waiting</div></div>
+        <a class="backToc" href="#toc" aria-label="Back to TOC">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          TOC
+        </a>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Some people wait for days, some for months, but I waited for years.</div>
+          <div class="lede">Years filled with silent hopes, unspoken feelings, and countless prayers. Every day, 
+            I carried her in my heart, believing that one day fate would bring us closer.</div>
+          <p class="text">The wait was not easy, but every moment of patience felt worth it because it was for her.
+            Those years taught me loyalty, patience, and the strength of true love. And when she finally became a part of my life,
+             I realized that every second of waiting had led me to the most beautiful moment of all.
+          </p>
+          <div class="quote"><p>“The longest waits often lead —<br/>to the most beautiful destinations." ❤️✨</p></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img2.png"/>
+          <div class="overlay"></div></div><div class="photoCap">A long corridor of patience—leading to one name.</div></aside>
+      </div>
+      <div class="chapterFoot"><div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <div class="chapterHead"><div class="chapterMeta"><div class="label">Chapter III</div><div class="h">The Day She Said Yes</div></div></div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">After years of silent prayers, endless waiting, and countless dreams, 
+            the moment I had imagined finally became real.</div>
+          <div class="lede">OThe day she said "Yes" was the day my world changed forever.
+            Every hope I had carried in my heart suddenly felt worthwhile.—<br/>It wasn't just a yes to a relationship—it was a yes
+             to every dream I had built around her. That day will always remain my favorite memory, 
+             because it was the day my love story truly began.</div>
+          <p class="text">All the waiting became worth it the moment her voice became my future.</p>
+          <div class="quote"><p>“One word, three letters, and <br/>lifetime of happiness started with it — Yes." ❤️✨</p><span>— Muskan</span></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img3.png"/>
+          <div class="overlay"></div></div><div class="photoCap">Joy doesn’t shout—it glows.</div></aside>
+      </div>
+      <div class="chapterFoot"><div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <div class="chapterHead"><div class="chapterMeta"><div class="label">Chapter IV</div><div class="h">Her Smile</div></div></div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Her smile was never just a smile to me—it was a feeling.</div>
+          <div class="lede">No matter how difficult the day was, one glimpse of her smile could 
+            make everything seem brighter..</div>
+          <p class="text">Every time it appeared, my thoughts arranged themselves into gratitude.</p>
+          <div class="quote"><p>“Among all the beautiful things in this world,—<br/>her smile will
+             always be my favorite." ❤️✨</p><span>— Muskan</span></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img4.png"/>
+          <div class="overlay"></div></div><div class="photoCap">Warmth, framed like gold.</div></aside>
+      </div>
+      <div class="chapterFoot"><div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch5">
+      <div class="chapterHead"><div class="chapterMeta"><div class="label">Chapter V</div><div class="h">Her Eyes</div></div></div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">There is something special about her eyes — 
+            something that words could never fully explain.</div>
+          <div class="lede">found comfort, beauty, and a thousand unspoken stories. One look was enough 
+            to make me forget the world around me.</div>
+          <p class="text">They held a spark that caught my attention and a depth that kept me lost for hours.</p>
+          <div class="quote"><p>“Her eyes are the place<br/>where my heart loved to wander.”</p></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img5.png"/>
+          <div class="overlay"></div></div><div class="photoCap">The kind of beauty you remember without trying.</div></aside>
+      </div>
+      <div class="chapterFoot"><div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch6">
+      <div class="chapterHead"><div class="chapterMeta"><div class="label">Chapter VI</div><div class="h">Holding Her Hand</div></div></div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Holding her hand wasn't just about being close to her—it
+             was about finally feeling that the person 
+            I had loved for so long was truly beside me.</div>
+          <div class="lede">In that small moment,<br/>all the waiting, hoping, and dreaming felt worth it.</div>
+          <p class="text">The world felt softer around us. Like love had turned down the volume of everything else.</p>
+          <div class="quote"><p>"After years of dreaming about her, the most beautiful feeling was simply holding her hand." ❤️✨</p></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img6.png"/>
+          <div class="overlay"></div></div><div class="photoCap">Touch—speaks in a language older than time.</div></aside>
+      </div>
+      <div class="chapterFoot"><div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch7">
+  <div class="chapterHead">
+    <div class="chapterMeta">
+      <div class="label">Chapter VII</div>
+      <div class="h">Resting On Her Lap</div>
+    </div>
+  </div>
+
+  <div class="chapterBody">
+    <article class="card">
+      <div class="eyebrow">Peace</div>
+
+      <div class="lede">
+        Her lap became my favorite place—<br/>
+        a place where every worry disappeared.
+      </div>
+
+      <p class="text">
+        Among all the beautiful moments we shared, this one will always
+        remain closest to my heart. Resting my head in her lap felt like
+        finding peace after years of searching. The world grew quieter,
+        time slowed down, and for a while, nothing else mattered except
+        her presence.
+      </p>
+
+      <p class="text">
+        There was comfort in her touch, warmth in her care, and a feeling
+        of belonging that words can never fully describe. It wasn't just
+        about sleep—it was about feeling safe, loved, and home.
+      </p>
+
+      <div class="quote">
+        <p>
+          “The safest place I ever found<br/>
+          wasn't a place at all—<br/>
+          it was her lap.”
+        </p>
+        <span>— Muskan</span>
+      </div>
+    </article>
+
+    <aside class="photoBlock">
+      <div class="photoFrame">
+        <img alt="" src="img7.png"/>
+        <div class="overlay"></div>
+      </div>
+      <div class="photoCap">A moment of peace, a lifetime of memories.</div>
+    </aside>
+  </div>
+
+  <div class="chapterFoot">
+    <div class="mini"></div>
+    <a class="backToc" href="#toc">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/>
+      </svg>
+      Back to TOC
+    </a>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="chapterHead">
+    <div class="chapterMeta">
+      <div class="label">Chapter VIII</div>
+      <div class="h">The Future I Dream About</div>
+    </div>
+  </div>
+
+  <div class="chapterBody">
+    <article class="card">
+      <div class="eyebrow">Dreams</div>
+
+      <div class="lede">
+        Long before she became mine—<br/>
+        she lived in my dreams.
+      </div>
+
+      <p class="text">
+        Every future I imagined somehow had her in it.
+        I dreamed of growing, laughing, and living life beside her.
+        And today, those dreams feel closer than ever.
+      </p>
+
+      <div class="quote">
+        <p>
+          “My favorite future<br/>
+          always had her in it.”
+        </p>
+      </div>
+    </article>
+
+    <aside class="photoBlock">
+      <div class="photoFrame">
+        <img alt="" src="img8.png"/>
+        <div class="overlay"></div>
+      </div>
+      <div class="photoCap">A future that feels like home.</div>
+    </aside>
+  </div>
+
+  <div class="chapterFoot">
+    <div class="mini">Print-ready: each chapter is a self-contained magazine block.</div>
+    <a class="backToc" href="#toc">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/>
+      </svg>
+      Back to TOC
+    </a>
+  </div>
+</section>
+
+   
+<section class="chapter" id="ch9">
+  <div class="chapterHead">
+    <div class="chapterMeta">
+      <div class="label">Chapter IX</div>
+      <div class="h">Theodore</div>
+    </div>
+  </div>
+
+  <div class="chapterBody">
+    <article class="card">
+      <div class="eyebrow">A Name</div>
+
+      <div class="lede">
+        Theodore isn't just a name to me—<br/>
+        it's a feeling I carry every day.
+      </div>
+
+      <p class="text">
+        It's the name that holds my favorite person,
+        my happiest memories, and the love I waited years for.
+        Every time I hear it, my heart smiles a little.
+      </p>
+
+      <div class="quote">
+        <p>
+          “Behind that name is the girl<br/>
+          I choose, every single day.”
+        </p>
+      </div>
+    </article>
+
+    <aside class="photoBlock">
+      <div class="photoFrame">
+        <img alt="" src="img9.png"/>
+        <div class="overlay"></div>
+      </div>
+      <div class="photoCap">A name that became my favorite word.</div>
+    </aside>
+  </div>
+
+  <div class="chapterFoot">
+    <div class="mini"></div>
+    <a class="backToc" href="#toc">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/>
+      </svg>
+      Back to TOC
+    </a>
+  </div>
+</section>
+
+
+
+    <section class="chapter" id="ch10">
+      <div class="chapterHead"><div class="chapterMeta"><div class="label">Chapter X</div><div class="h">Forever September</div></div></div>
+      <div class="chapterBody">
+        <div class="mini" style="margin: -4px 0 10px;">September 5, 2025 — the day a dream became reality. 
+          After years of silent love, waiting, and hoping, she finally said "Yes." 
+          Every chapter before this led to that moment, and every chapter after it became our story.</div>
+        <article class="card">
+          <div class="eyebrow">Ending, Not Really</div>
+          <div class="lede">September stays—<br/>because love keeps returning in seasons of the heart.</div>
+          <p class="text">A final page that feels like a beginning: warm, golden, and unfinished on purpose.</p>
+          <div class="quote"><p>“We didn’t finish—<br/>we just learned how to continue.”</p></div>
+        </article>
+        <aside class="photoBlock"><div class="photoFrame">
+          <img alt="" src="img10.png"/>
+          <div class="overlay"></div>
+        </div><div class="photoCap">Forever September—golden in every season.</div></aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>Back to TOC</a>
+      </div>
+    </section>
+
+
+    <section class="chapter" id="ch11">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter XI</div>
+          <div class="h">The Letters That Never Sent</div>
+        </div>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Ink, Kept Quiet</div>
+          <div class="lede">Some words stay in envelopes<br/>until courage learns to arrive.</div>
+          <p class="text">I wrote them slowly—like stitching light into fabric—then folded them into silence.</p>
+          <div class="quote">
+            <p>“I held my love back,<br/>not because it wasn’t real—<br/>because it was afraid.”</p>
+           
+          </div>
+        </article>
+        <aside class="photoBlock">
+          <div class="photoFrame">
+            <img alt="" src="img11.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">Unsent pages, still glowing.</div>
+        </aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch12">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter XII</div>
+          <div class="h">Two Hearts, One Rhythm</div>
+        </div>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">The Same Beat</div>
+          <div class="lede">In every meeting,<br/>our hearts learned the same tempo.</div>
+          <p class="text">No speeches—just a shared quiet, where time slowed down to listen.</p>
+          <div class="quote">
+            <p>“If love is music,<br/>we were the chorus.”</p>
+          </div>
+        </article>
+        <aside class="photoBlock">
+          <div class="photoFrame">
+            <img alt="" src="img12.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">When silence becomes harmony.</div>
+        </aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch13">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter XIII</div>
+          <div class="h">Under the Same Sky</div>
+        </div>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Distance Ends</div>
+          <div class="lede">Different roads—<br/>but the same sky overhead.</div>
+          <p class="text">We learned that love doesn’t need proximity to be present. It just needs faith.</p>
+          <div class="quote">
+            <p>“Even far away,<br/>you were my horizon.”</p>
+          </div>
+        </article>
+        <aside class="photoBlock">
+          <div class="photoFrame">
+            <img alt="" src="img13.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">Same sky, different steps.</div>
+        </aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch14">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter XIV</div>
+          <div class="h">The Goodbye That Became a Hello</div>
+        </div>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">A New Beginning</div>
+          <div class="lede">The ending arrived,<br/>but love renamed it.</div>
+          <p class="text">Sometimes goodbye is just a doorway—quietly turning toward the next chapter.</p>
+          <div class="quote">
+            <p>“We said goodbye once—<br/>then chose hello again.”</p>
+          </div>
+        </article>
+        <aside class="photoBlock">
+          <div class="photoFrame">
+            <img alt="" src="img14.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">Goodbye folded into golden light.</div>
+        </aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+
+    </section>
+
+    <section class="chapter" id="ch15">
+      <div class="chapterHead">
+        <div class="chapterMeta">
+          <div class="label">Chapter XV</div>
+          <div class="h">Why I Love You · What Makes You Happy</div>
+        </div>
+      </div>
+      <div class="chapterBody">
+        <article class="card">
+          <div class="eyebrow">Love, Explained</div>
+          <div class="lede">I love you in the small moments—<br/>in what you choose, and how you smile.</div>
+          <p class="text">Your happiness feels like my favorite direction. When you’re peaceful, everything becomes lighter.</p>
+          <div class="quote">
+            <p>“I don’t just want your love—<br/>I want to protect the joy you carry.”</p>
+          </div>
+        </article>
+        <aside class="photoBlock">
+          <div class="photoFrame">
+            <img alt="" src="img15.png" />
+            <div class="overlay"></div>
+          </div>
+          <div class="photoCap">Happiness, framed like gold.</div>
+        </aside>
+      </div>
+      <div class="chapterFoot">
+        <div class="mini"></div>
+        <a class="backToc" href="#toc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7-1.41-1.41L16.17 13H5v-2h11.17l-5.58-5.58L12 5z"/></svg>
+          Back to TOC
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Smooth scroll for anchor navigation.
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.pushState(null, '', id);
+      });
+    });
+  </script>
+</body>
+</html>
+
